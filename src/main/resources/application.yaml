@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url : "jdbc:mysql://localhost:3306/mobilele?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
+    username: root
+    password: Asd789
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+  sql:
+    init:
+      mode: always
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+
+
+logging:
+  level:
+    #org.hibernate.SQL: DEBUG
+    #org.hibernate.type.descriptor: TRACE
+    org.springframework.security: DEBUG
+
+
